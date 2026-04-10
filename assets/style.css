@@ -1,0 +1,1022 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      height: 100%;
+      margin: 0;
+      color: #333;
+    }
+/* Main content (Container) ကို နေရာလွတ် အကုန်ယူခိုင်းမယ် */
+.container {
+    flex: 1 0 auto; /* ဒီကောင်က ကျန်တဲ့ နေရာလွတ်တွေကို အကုန်ယူလိုက်တာပါ */
+}
+
+/* Footer ကို အောက်ဆုံးမှာပဲ နေခိုင်းမယ် */
+footer {
+    flex-shrink: 0;
+}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      background-color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ff6600;
+    }
+
+    .logo span {
+      color: #333;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .nav-links a:hover {
+      color: #ff6600;
+    }
+
+    .nav-btn {
+      background-color: #ff6600;
+      color: #fff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background-color: #e05500;
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      background: linear-gradient(135deg, #fff5ee, #ffe0c4);
+      padding: 80px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero-text h1 span {
+      color: #ff6600;
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      color: #555;
+      margin-bottom: 30px;
+      max-width: 480px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      padding: 14px 20px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-size: 15px;
+      width: 320px;
+      outline: none;
+    }
+
+    .search-bar button {
+      background-color: #ff6600;
+      color: #fff;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background-color: #e05500;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 10px;
+    }
+
+    .hero-stats div {
+      text-align: center;
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 22px;
+      color: #ff6600;
+    }
+
+    .hero-stats span {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .hero-image img {
+      width: 420px;
+      border-radius: 20px;
+    }
+
+    /* ====== CATEGORIES ====== */
+    .categories {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: #ff6600;
+    }
+
+    .section-sub {
+      color: #777;
+      margin-bottom: 35px;
+      font-size: 15px;
+    }
+
+    .category-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .category-card {
+      background: #fff;
+      border: 2px solid #f0f0f0;
+      border-radius: 16px;
+      padding: 22px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 120px;
+    }
+
+    .category-card:hover {
+      border-color: #ff6600;
+      background: #fff5ee;
+    }
+
+    .category-card .emoji {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      font-size: 13px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    /* ====== RESTAURANTS ====== */
+    /* Restaurant Grid Layout */
+.restaurant-grid {
+    display: grid;
+    /* ကဒ် ၄ ခု တစ်တန်းထဲ ပေါ်ချင်ရင် minmax ကို ၂၅၀ လောက် ထားပါ */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px 0;
+    width: 100%;
+}
+
+/* Card Design */
+.restaurant-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* ကဒ်အမြင့်တွေ ညီနေအောင် */
+}
+
+.card-img-bg {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* အထဲက content တွေကို အောက်ထိ ဆွဲဆန့်ထားမယ် */
+    position: relative;
+}
+
+/* Badge ကို ကဒ်ရဲ့ အပေါ်ထောင့်မှာ လှလှပပ တင်ထားမယ် */
+.card-body .badge {
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    background: #ff6600;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(255,102,0,0.3);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* Meta နဲ့ Button ကို အောက်ဆုံးမှာ ကပ်နေအောင် တွန်းလိုက်မယ် */
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Add to Cart Button Style အမှန် */
+.add-to-cart-btn {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.add-to-cart-btn:hover {
+    background: #e65c00;
+    transform: scale(1.02);
+}
+
+    .card-img-bg {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .card-body .cuisine {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .card-meta .rating {
+      color: #ff6600;
+      font-weight: bold;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ff6600;
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .badge.new {
+      background: #28a745;
+    }
+
+    /* ====== HOW IT WORKS ====== */
+    .how-it-works {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .step {
+      width: 220px;
+    }
+
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: #fff5ee;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 16px;
+      border: 2px solid #ffd5b0;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* ====== SPECIAL OFFERS ====== */
+    .offers {
+      padding: 60px 40px;
+      background: #fafafa;
+      text-align: center;
+    }
+
+    .offer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .offer-card {
+      border-radius: 16px;
+      padding: 30px;
+      width: 300px;
+      color: #fff;
+      text-align: left;
+    }
+
+    .offer-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .offer-card p {
+      font-size: 14px;
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    .offer-card button {
+      background: #fff;
+      color: #ff6600;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .offer-card.orange {
+      background: linear-gradient(135deg, #ff6600, #ff9900);
+    }
+
+    .offer-card.dark {
+      background: linear-gradient(135deg, #333, #555);
+    }
+
+    .offer-card.green {
+      background: linear-gradient(135deg, #28a745, #52c870);
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 26px;
+      width: 280px;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .testimonial-card .stars {
+      color: #ff9900;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reviewer .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #ffe0c4;
+    }
+
+    .reviewer .name {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .reviewer .role {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* ====== CONTACT ====== */
+    .contact {
+      padding: 60px 40px;
+      background: #fafafa;
+      text-align: center;
+    }
+
+    .contact-form {
+      max-width: 540px;
+      margin: 30px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 14px 18px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-form textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #e05500;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #222;
+      color: #ccc;
+      padding: 40px 40px 20px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-brand .logo {
+      color: #ff6600;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: #aaa;
+      max-width: 220px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 9px;
+    }
+
+    .footer-col ul li a {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .footer-col ul li a:hover {
+      color: #ff6600;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+      border-top: 1px solid #333;
+      padding-top: 18px;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+      }
+
+      .hero-image img {
+        width: 100%;
+      }
+
+      .hero-text h1 {
+        font-size: 34px;
+      }
+
+      .search-bar {
+        flex-direction: column;
+      }
+
+      .search-bar input {
+        width: 100%;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      nav {
+        padding: 15px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .categories,
+      .restaurants,
+      .how-it-works,
+      .offers,
+      .testimonials,
+      .contact {
+        padding: 40px 20px;
+      }
+    }
+/* ====== LOGIN PAGE ====== */
+.login-container {
+    background: linear-gradient(135deg, #fff5ee, #ffe0c4);
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.login-header h2 span {
+    color: #ff6600;
+}
+
+.login-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.input-group input {
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #ff6600;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: #ff6600;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #777;
+}
+
+.login-footer a {
+    color: #ff6600;
+    font-weight: bold;
+}
+
+/* User Dropdown Container */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.user-name:hover {
+    background: #eee;
+}
+
+.arrow {
+    font-size: 10px;
+    color: #888;
+}
+
+/* Dropdown Content (Hidden by default) */
+.dropdown-content {
+    display: none; /* စစချင်း ဖျောက်ထားမယ် */
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    z-index: 1000;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+/* Dropdown ထဲက Link များ */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    display: block;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: #fff5ee;
+    color: #ff6600;
+}
+
+.dropdown-content hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 0;
+}
+
+.logout-item:hover {
+    background-color: #fff5f5 !important;
+    color: #d9534f !important;
+}
+
+/* Dropdown ကို ပြဖို့ Class */
+.show {
+    display: block;
+}
+/* ====== PROFILE PAGE UI ====== */
+.profile-container {
+    background: #f8f9fa;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.profile-card {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #ff6600, #ff9900);
+    padding: 40px;
+    text-align: center;
+    color: #fff;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.user-role {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.profile-body {
+    padding: 40px;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ဖုန်းမှာဆိုရင် တစ်တန်းတည်းဖြစ်သွားအောင် */
+@media (max-width: 500px) {
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #666;
+}
+
+.info-item input, .info-item textarea {
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fafafa;
+    outline: none;
+    transition: 0.3s;
+}
+
+.info-item input:focus {
+    border-color: #ff6600;
+    background: #fff;
+}
+
+.info-item small {
+    font-size: 11px;
+    color: #999;
+}
+
+.profile-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.save-btn {
+    background: #ff6600;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 2;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background: #e05500;
+}
+
+.back-btn {
+    background: #eee;
+    color: #555;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    flex: 1;
+}
+
+.back-btn:hover {
+    background: #ddd;
+}
+
+/* add-to-cart-btn */
+
+.add-to-cart-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  background: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ====== QUANTITY CONTROL STYLE ====== */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.quantity-control button {
+    cursor: pointer;
+    border: 1px solid #ff6600;
+    background: white;
+    color: #ff6600;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.quantity-control button:hover {
+    background: #ff6600;
+    color: white;
+}
+
+/* Button ကို နှိပ်လိုက်ရင်ဖြစ်မယ့် Effect */
+.quantity-control button:active {
+    transform: scale(0.9);
+}
+
+
+.quantity-control .quantity {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    min-width: 25px;
+    text-align: center;
+    user-select: none; /* စာသားကို highlight မဖြစ်အောင် */
+}
+
+/* Add to Cart Button Hover Effect */
+.add-to-cart-btn:hover {
+    background: #e05500;
+    transform: scale(1.02);
+    transition: 0.2s;
+}
